@@ -38,6 +38,12 @@
     - { "name": "outline_environment_variable_secret_key", when: true }
     - { "name": "outline_environment_variable_utils_secret", when: true }
 
+- name: Fail if Outline architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ outline_architecture }}`) which is not currently supported.
+  when: "outline_architecture not in ['amd64', 'arm64']"
+
 # We need this validation check, because we initially only supported S3 storage and `outline_environment_variable_file_storage` did not exist.
 # However, we'd like to (and do) default `outline_environment_variable_file_storage` to `local` now.
 # People who are using S3 need to update their configuration to explicitly define their storage mechanism.
