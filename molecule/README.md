@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-There are two testing scenarios available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -52,6 +52,10 @@ Tests a standard Outline installation against Postgres and Valkey, both reached 
 Outline is a single-page application that answers every path it does not recognize — `/healthz` and any typo alike — with the same 200 and the same HTML shell, so a status code proves nothing about it. `/_health` is the one endpoint that cannot lie: it answers with the two bytes `OK`, and it is what the image's own `HEALTHCHECK` probes. Reaching it also means the schema is migrated, since Outline runs its migrations before starting the web service, and an Outline started without a `DATABASE_URL` throws and exits 1 rather than serving an error page.
 
 On top of that the scenario checks the version of the code the container is really executing against the version pinned in `defaults/main.yml`, confirms in the Postgres container that the schema and the migration bookkeeping actually landed there, confirms in the Valkey container that Outline created its job queues, and asks Outline which sign-in providers it offers — which is none, as this scenario configures none.
+
+### `default-stale-container`
+
+Tests that Outline is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ### `oidc`
 
