@@ -23,6 +23,8 @@
     - { "old": "outline_container_labels_traefik_forwardAuth_address_rd", "new": "outline_container_labels_traefik_forwardauth_address_rd" }
     - { "old": "outline_http_header_content_permission_policy", "new": "outline_http_header_permissions_policy" }
     - { "old": "outline_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "outline_http_header_xss_protection", "new": "<removed> (deprecated; use outline_http_header_content_security_policy instead)" }
+    - { "old": "outline_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Outline settings not defined
   ansible.builtin.fail:
